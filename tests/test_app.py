@@ -1,0 +1,36 @@
+import unittest
+
+from app import disk_usage_percent
+
+
+class TestDiskUsage(unittest.TestCase):
+
+    def test_normal_usage(self):
+        self.assertEqual(
+            disk_usage_percent(75, 100),
+            75.0
+        )
+
+    def test_zero_usage(self):
+        self.assertEqual(
+            disk_usage_percent(0, 100),
+            0.0
+        )
+
+    def test_full_usage(self):
+        self.assertEqual(
+            disk_usage_percent(100, 100),
+            100.0
+        )
+
+    def test_zero_total(self):
+        with self.assertRaises(ValueError):
+            disk_usage_percent(50, 0)
+
+    def test_invalid_used_value(self):
+        with self.assertRaises(ValueError):
+            disk_usage_percent(120, 100)
+
+
+if __name__ == "__main__":
+    unittest.main()
